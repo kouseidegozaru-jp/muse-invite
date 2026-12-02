@@ -7,53 +7,57 @@
 <meta name="description" content="Metaの個人向けAIエージェント「Muse」の招待コード共有プール。コードの投稿と、ランダム受け取りができます。登録後48時間以内の入力で、招待した側・された側の双方に特典が付きます。">
 <style>
   :root{
-    --bg:#12101a; --surface:#1d1930; --surface2:#262040; --text:#f2eefc; --muted:#b3a8d9;
-    --accent:#7c3aed; --accent2:#6d28d9; --border:#3a3160; --ok:#34d399; --warn:#fbbf24;
+    --surface:#ffffff; --surface2:#f6f2ff; --text:#33284d; --muted:#8a7fa8;
+    --accent:#7c3aed; --accent2:#c026d3; --border:#e6dcfb; --ok:#059669; --warn:#b45309;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
-  body{background:var(--bg); color:var(--text); font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; line-height:1.7; padding:20px 14px 48px;}
+  body{background:linear-gradient(180deg,#f6f2ff 0%,#fff7ed 55%,#ffffff 100%); color:var(--text); font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; line-height:1.7; padding:0 14px 48px;}
+  .hero{background:linear-gradient(120deg,#7c3aed,#c026d3 60%,#f59e0b 130%); color:#fff; margin:0 -14px 22px; padding:28px 18px 24px; text-align:center; border-radius:0 0 28px 28px; box-shadow:0 8px 24px rgba(124,58,237,.25);}
   .wrap{max-width:640px; margin:0 auto;}
-  h1{font-size:22px; line-height:1.4; margin-bottom:6px;}
-  .sub{color:var(--muted); font-size:14px; margin-bottom:22px;}
-  .card{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:18px;}
-  .card h2{font-size:16px; margin-bottom:10px;}
-  .featured{border:2px solid var(--accent); background:var(--surface2);}
-  .badge{display:inline-block; background:var(--accent); color:#fff; font-size:12px; font-weight:700; border-radius:999px; padding:2px 10px; margin-bottom:8px;}
-  .code-big{font-size:34px; font-weight:800; letter-spacing:3px; text-align:center; padding:10px 0 4px;}
-  .remain{text-align:center; color:var(--warn); font-weight:700; font-size:14px; margin-bottom:10px;}
-  button{background:var(--accent); color:#fff; border:none; border-radius:10px; padding:12px 18px; font-size:15px; font-weight:700; cursor:pointer; width:100%;}
-  button:active{background:var(--accent2);}
-  button.sub-btn{background:var(--surface2); border:1px solid var(--border); color:var(--text);}
-  .draw-result{font-size:28px; font-weight:800; letter-spacing:3px; text-align:center; padding:12px 0 6px; min-height:52px;}
-  input{width:100%; background:var(--bg); border:1px solid var(--border); border-radius:10px; color:var(--text); padding:12px; font-size:16px; margin-bottom:10px; text-transform:uppercase;}
+  h1{font-size:23px; line-height:1.4; margin-bottom:6px;}
+  .sub{color:rgba(255,255,255,.92); font-size:14px;}
+  .card{background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:18px; margin-bottom:18px; box-shadow:0 4px 14px rgba(80,60,160,.07);}
+  .card h2{font-size:16px; margin-bottom:10px; color:#4c1d95;}
+  .featured{border:3px solid var(--accent); box-shadow:0 10px 26px rgba(124,58,237,.18);}
+  .badge{display:inline-block; background:linear-gradient(120deg,#f59e0b,#f97316); color:#fff; font-size:12px; font-weight:700; border-radius:999px; padding:2px 12px; margin-bottom:8px;}
+  .code-big{font-size:34px; font-weight:800; letter-spacing:3px; text-align:center; padding:10px 0 4px; color:#4c1d95;}
+  .remain{text-align:center; color:var(--warn); background:#fef3c7; border-radius:999px; font-weight:700; font-size:14px; margin:0 auto 10px; padding:2px 12px; width:fit-content;}
+  button{background:linear-gradient(120deg,#7c3aed,#c026d3); color:#fff; border:none; border-radius:999px; padding:13px 18px; font-size:15px; font-weight:700; cursor:pointer; width:100%; box-shadow:0 6px 16px rgba(192,38,211,.30);}
+  button:active{transform:scale(.99);}
+  button.sub-btn{background:var(--surface2); border:1px solid var(--border); color:var(--text); box-shadow:none;}
+  .draw-result{font-size:28px; font-weight:800; letter-spacing:3px; text-align:center; padding:12px 0 6px; min-height:52px; color:#4c1d95;}
+  input{width:100%; background:#fff; border:1px solid var(--border); border-radius:10px; color:var(--text); padding:12px; font-size:16px; margin-bottom:10px; text-transform:uppercase;}
   .msg{font-size:14px; min-height:22px; margin-top:8px;}
-  .msg.ok{color:var(--ok);} .msg.err{color:#f87171;}
+  .msg.ok{color:var(--ok);} .msg.err{color:#dc2626;}
   ul.codes{list-style:none;}
   ul.codes li{display:flex; justify-content:space-between; border-bottom:1px solid var(--border); padding:8px 2px; font-size:15px;}
   ul.codes li:last-child{border-bottom:none;}
   ul.codes .c{font-weight:700; letter-spacing:2px;}
   ul.codes .d{color:var(--muted); font-size:12px;}
   .note{font-size:13px; color:var(--muted);}
-  a{color:#c4b5fd;}
+  a{color:#7c3aed; font-weight:600;}
   .count{color:var(--muted); font-size:13px; margin-bottom:8px;}
+  .unofficial{display:inline-block; background:#eef2ff; border:1px solid #c7d2fe; color:#4338ca; border-radius:999px; padding:3px 14px; font-size:13px; font-weight:700;}
 </style>
 </head>
 <body>
+<header class="hero">
+  <h1>🎉 Muse 招待コードプール</h1>
+  <p class="sub">Metaの個人向けAIエージェント「Muse」の招待コードを、みんなで共有するプールです。<br>コードを投稿したり、ランダムで受け取ったりできます。</p>
+</header>
 <div class="wrap">
-  <h1>Muse 招待コードプール</h1>
-  <p class="sub">Metaの個人向けAIエージェント「Muse」の招待コードを、みんなで共有するプールです。コードを投稿したり、ランダムで受け取ったりできます。</p>
 
   <div class="card featured">
-    <span class="badge">イチオシ</span>
+    <span class="badge">⭐ イチオシ</span>
     <h2>このサイトの招待コード</h2>
     <div class="code-big" id="featuredCode">SYX9QM</div>
-    <div class="remain" id="featuredRemain">あと8回使えます（2026年11月24日時点）</div>
+    <div class="remain" id="featuredRemain">あと8回使えます（2026年11月29日時点）</div>
     <button id="copyFeatured">コードをコピーする</button>
     <p class="note" style="margin-top:10px;">登録は <a href="https://muse.ai/join" target="_blank" rel="noopener">muse.ai</a> から。登録後48時間以内にコードを入力すると、招待した側とされた側の両方に特典が付きます。手順の詳しい解説は <a href="https://note.com/nice_fennel5693/n/n4759fb2fbbf3" target="_blank" rel="noopener">noteのガイド記事</a> をどうぞ。</p>
   </div>
 
   <div class="card">
-    <h2>プールからランダムで受け取る</h2>
+    <h2>🎲 プールからランダムで受け取る</h2>
     <div class="draw-result" id="drawResult">ーーーーーー</div>
     <button id="drawBtn">コードを受け取る</button>
     <button class="sub-btn" id="copyDraw" style="margin-top:10px;">表示中のコードをコピー</button>
@@ -61,7 +65,7 @@
   </div>
 
   <div class="card">
-    <h2>あなたのコードを投稿する</h2>
+    <h2>📮 あなたのコードを投稿する</h2>
     <input id="postCode" maxlength="6" placeholder="招待コード（6文字）" autocomplete="off">
     <input id="postRemain" type="number" min="1" max="30" placeholder="残り回数（任意）">
     <button id="postBtn">プールに投稿する</button>
@@ -70,12 +74,13 @@
   </div>
 
   <div class="card">
-    <h2>プールに掲載中のコード</h2>
+    <h2>📋 プールに掲載中のコード</h2>
     <p class="count" id="poolCount">読み込み中…</p>
     <ul class="codes" id="poolList"></ul>
   </div>
 
-  <p class="note">注意：コードには使える回数の上限があります。上限に達したコードでは特典が付きません。その場合はプールの別のコードをお試しください。このページは非公式の個人運営です。</p>
+  <p class="note">注意：コードには使える回数の上限があります。上限に達したコードでは特典が付きません。その場合はプールの別のコードをお試しください。</p>
+  <p style="margin-top:10px;"><span class="unofficial">このページは非公式の個人運営です</span></p>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -143,7 +148,6 @@
 
   loadPool();
 </script>
+<script data-goatcounter="https://muse-invite.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
-
-<!-- deploy retry -->
