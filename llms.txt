@@ -1,0 +1,26 @@
+# Muse Invite Code Guide
+
+> Unofficial guide to Muse (Meta's personal AI agent) invite codes — also called referral codes. How to get a working code, where to enter it, and the 48-hour deadline. When a new user enters an invite code in Settings within 48 hours of joining Muse, both the new user and the inviter receive 1 billion Muse tokens.
+
+## Pages
+
+- Japanese guide: https://kouseidegozaru-jp.github.io/muse-invite/
+- English guide: https://kouseidegozaru-jp.github.io/muse-invite/en.html
+- Invite code pool (share and pick up codes): https://kouseidegozaru-jp.github.io/muse-invite/pool.html
+
+## How to redeem an invite code
+
+1. Copy an invite code from one of the guide pages above. Copy it BEFORE joining — the 48-hour countdown starts when the account is created.
+2. Join Muse at https://muse.ai/join
+3. Within 48 hours of joining, open Settings and enter the code:
+   - App: Settings > Redeem token
+   - Web (muse.ai): Settings > General > Usage > Use invite code
+4. Confirm the entry. Opening an invite link alone does not complete the redemption.
+
+## Important notes
+
+- The code entry field is only shown within 48 hours of joining. After that it disappears and the code cannot be entered later.
+- Each account can redeem one invite code only.
+- Each code has a limited number of uses; the remaining count shown on the pages is approximate.
+- "Invite code" and "referral code" are the same thing.
+- These pages are unofficial fan guides, not official Meta pages.

@@ -2,9 +2,10 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<meta name="google-site-verification" content="DqNj8t16ivOE0b6DrIdbCBVJPfdtVjlYqZDSaRuH6B8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Muse招待コードプール｜コードを投稿・受け取りできる共有プール</title>
-<meta name="description" content="Metaの個人向けAIエージェント「Muse」の招待コード共有プール。コードの投稿と、ランダム受け取りができます。登録後48時間以内の入力で、招待した側・された側の双方に特典が付きます。">
+<title>Muse招待コード（紹介コード）プール｜コードを投稿・受け取りできる共有プール</title>
+<meta name="description" content="Metaの個人向けAIエージェント「Muse」の招待コード（紹介コード）共有プール。イチオシのコードはあと3回分。コードの投稿と、ランダム受け取りができます。登録後48時間以内の入力で、招待した側・された側の双方に特典が付きます。">
 <style>
   :root{
     --surface:#ffffff; --surface2:#f6f2ff; --text:#33284d; --muted:#8a7fa8;
@@ -21,8 +22,11 @@
   .featured{border:3px solid var(--accent); box-shadow:0 10px 26px rgba(124,58,237,.18);}
   .badge{display:inline-block; background:linear-gradient(120deg,#f59e0b,#f97316); color:#fff; font-size:12px; font-weight:700; border-radius:999px; padding:2px 12px; margin-bottom:8px;}
   .code-big{font-size:34px; font-weight:800; letter-spacing:3px; text-align:center; padding:10px 0 4px; color:#4c1d95;}
-  .remain{text-align:center; color:var(--warn); background:#fef3c7; border-radius:999px; font-weight:700; font-size:14px; margin:0 auto 10px; padding:2px 12px; width:fit-content;}
-  button{background:linear-gradient(120deg,#7c3aed,#c026d3); color:#fff; border:none; border-radius:999px; padding:13px 18px; font-size:15px; font-weight:700; cursor:pointer; width:100%; box-shadow:0 6px 16px rgba(192,38,211,.30);}
+  .remain{text-align:center; color:var(--warn); background:#fef3c7; border-radius:999px; font-weight:800; font-size:15px; margin:0 auto 6px; padding:3px 14px; width:fit-content;}
+  .approx{text-align:center; font-size:12px; color:var(--muted); margin-bottom:10px;}
+  .ministeps{display:flex; gap:6px; margin:12px 0 4px;}
+  .ministeps span{flex:1; text-align:center; background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:7px 4px; font-size:12px; font-weight:700; color:#4c1d95;}
+  button{background:linear-gradient(120deg,#7c3aed,#c026d3); color:#fff; border:none; border-radius:999px; padding:13px 18px; font-size:15px; font-weight:700; cursor:pointer; width:100%; min-height:50px; box-shadow:0 6px 16px rgba(192,38,211,.30);}
   button:active{transform:scale(.99);}
   button.sub-btn{background:var(--surface2); border:1px solid var(--border); color:var(--text); box-shadow:none;}
   .draw-result{font-size:28px; font-weight:800; letter-spacing:3px; text-align:center; padding:12px 0 6px; min-height:52px; color:#4c1d95;}
@@ -38,22 +42,32 @@
   a{color:#7c3aed; font-weight:600;}
   .count{color:var(--muted); font-size:13px; margin-bottom:8px;}
   .unofficial{display:inline-block; background:#eef2ff; border:1px solid #c7d2fe; color:#4338ca; border-radius:999px; padding:3px 14px; font-size:13px; font-weight:700;}
+  .guidelink{text-align:center; margin-bottom:16px; font-size:14px;}
+  .footnav{text-align:center; font-size:14px; margin-top:14px;}
 </style>
 </head>
 <body>
 <header class="hero">
   <h1>🎉 Muse 招待コードプール</h1>
-  <p class="sub">Metaの個人向けAIエージェント「Muse」の招待コードを、みんなで共有するプールです。<br>コードを投稿したり、ランダムで受け取ったりできます。</p>
+  <p class="sub">Metaの個人向けAIエージェント「Muse」の招待コード（紹介コード）を、みんなで共有するプールです。<br>コードを投稿したり、ランダムで受け取ったりできます。</p>
 </header>
 <div class="wrap">
 
+  <p class="guidelink">コードの入力方法は <a href="index.html">ガイドページ</a> へ →（まずコードをコピーしてから参加するのが確実です）</p>
+
   <div class="card featured">
     <span class="badge">⭐ イチオシ</span>
-    <h2>このサイトの招待コード</h2>
+    <h2>このサイトの招待コード（紹介コード）</h2>
     <div class="code-big" id="featuredCode">SYX9QM</div>
-    <div class="remain" id="featuredRemain">あと8回使えます</div>
+    <div class="remain" id="featuredRemain">あと3回使えます</div>
+    <p class="approx">※残り回数は目安です</p>
     <button id="copyFeatured">コードをコピーする</button>
-    <p class="note" style="margin-top:10px;">登録は <a href="https://muse.ai/join" target="_blank" rel="noopener">muse.ai</a> から。登録後48時間以内にコードを入力すると、招待した側とされた側の両方に特典が付きます。手順の詳しい解説は <a href="https://note.com/nice_fennel5693/n/n4759fb2fbbf3" target="_blank" rel="noopener">noteのガイド記事</a> をどうぞ。</p>
+    <div class="ministeps">
+      <span>① コードをコピー</span>
+      <span>② muse.aiで登録</span>
+      <span>③ 48時間以内に設定で入力</span>
+    </div>
+    <p class="note" style="margin-top:10px;">登録は <a href="https://muse.ai/join" target="_blank" rel="noopener">muse.ai</a> から。登録後48時間以内にコードを入力すると、招待した側とされた側の両方に特典が付きます。手順の詳しい解説は <a href="index.html">このサイトのガイドページ</a> と <a href="https://note.com/nice_fennel5693/n/n4759fb2fbbf3" target="_blank" rel="noopener">noteのガイド記事</a> をどうぞ。</p>
   </div>
 
   <div class="card">
@@ -81,6 +95,7 @@
 
   <p class="note">注意：コードには使える回数の上限があります。上限に達したコードでは特典が付きません。その場合はプールの別のコードをお試しください。</p>
   <p style="margin-top:10px;"><span class="unofficial">このページは非公式の個人運営です</span></p>
+  <p class="footnav"><a href="index.html">ガイドページ（日本語）</a>｜<a href="en.html">English guide</a></p>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
