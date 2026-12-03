@@ -47,18 +47,20 @@ h2 .bar{display:inline-block;width:10px;height:22px;background:linear-gradient(1
 <div class="codebox">
 <div class="label">Admin's invite code</div>
 <div class="code" id="admin-code">Loading…</div>
-<div><span class="remain">8 uses left</span></div>
+<div><span class="remain" id="remain-count">8 uses left</span></div>
 <button id="copy-btn" type="button">Copy code</button>
 <div class="note" id="copy-msg"></div>
 </div>
 
-<p class="note">* Each code has a limited number of uses. Once a code reaches its limit, it no longer grants the bonus. The remaining count shown above is as of November 29, 2026.</p>
+<p class="note">* Each code has a limited number of uses. Once a code reaches its limit, it no longer grants the bonus. The remaining count shown above is the latest figure confirmed by the admin.</p>
 
 <h2><span class="bar"></span>How to enter the invite code</h2>
+<div class="step"><div class="num">0</div><div><strong>Copy the code above first</strong><p>Before you join, use the "Copy code" button in the box above to copy the code. The 48-hour countdown starts the moment you join, so copying the code first is the safest order.</p></div></div>
 <div class="step"><div class="num">1</div><div><strong>Join Muse</strong><p>Create your account on the <a href="https://muse.ai/join">Muse join page</a>. The 48-hour countdown starts the moment you join.</p></div></div>
 <div class="step"><div class="num">2</div><div><strong>Open Settings within 48 hours</strong><p>In the app, go to "Settings &gt; Redeem token". On the web (muse.ai), go to "Settings &gt; General &gt; Usage &gt; Use invite code".</p></div></div>
 <div class="step"><div class="num">3</div><div><strong>Enter the code and confirm</strong><p>Copy the code above, paste it in, and confirm. Simply opening an invite link is not enough — the redemption is complete only when you enter and confirm the code in Settings.</p></div></div>
 <p>⏰ The entry field disappears after 48 hours, and there is no way to enter a code later. "I'll do it later" is the easiest way to miss out, so enter the code as soon as you join. Each account can redeem one invite code only.</p>
+<p>📌 After you join, come back to this page to check the entry steps. Bookmarking this page makes that easier.</p>
 
 <h2><span class="bar"></span>FAQ</h2>
 <div class="faq">
@@ -68,6 +70,8 @@ h2 .bar{display:inline-block;width:10px;height:22px;background:linear-gradient(1
 <p>The code may have reached its usage limit. Typos can also cause this — for example confusing 0 (zero) with O (the letter O), or extra spaces when copying. Use the copy button and paste the code as-is.</p>
 <h3>Q. I entered the code but the bonus hasn't arrived</h3>
 <p>Opening an invite link alone does not complete the redemption. Check that you entered and confirmed the code in Settings in the app or on the website. The result screen shown after redemption is the source of truth for whether it worked.</p>
+<h3>Q. What happens when the remaining uses run out?</h3>
+<p>Once a code reaches its limit, it no longer grants the bonus. The remaining count on this page shows the latest figure confirmed by the admin, so it is best to join and enter the code within 48 hours while uses remain.</p>
 </div>
 
 <h2><span class="bar"></span>What is Muse?</h2>
@@ -77,12 +81,16 @@ h2 .bar{display:inline-block;width:10px;height:22px;background:linear-gradient(1
 </div>
 </main>
 <script>
+fetch('remaining.txt').then(function(r){return r.text()}).then(function(t){
+  var n=parseInt(t.trim(),10);
+  if(!isNaN(n)){document.getElementById('remain-count').textContent=n+' uses left (ends when the limit is reached)';}
+}).catch(function(){});
 fetch('code.txt').then(function(r){return r.text()}).then(function(t){
   var code=t.trim();
   document.getElementById('admin-code').textContent=code;
   document.getElementById('copy-btn').addEventListener('click',function(){
     navigator.clipboard.writeText(code).then(function(){
-      document.getElementById('copy-msg').textContent='Copied. Enter it in Settings within 48 hours of joining.';
+      document.getElementById('copy-msg').innerHTML='Copied. <a href="https://muse.ai/join">Join Muse now →</a><br>Then enter the code in Settings within 48 hours of joining.';
     });
   });
 }).catch(function(){

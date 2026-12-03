@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="DqNj8t16ivOE0b6DrIdbCBVJPfdtVjlYqZDSaRuH6B8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Muse（ミューズ）招待コード｜使えるコードのもらい方・入力場所・期限</title>
+<title>Muse（ミューズ）招待コード｜使えるコードのもらい方・入力場所・期限 [2026年12月]</title>
 <meta name="description" content="Muse（ミューズ）の招待コードのもらい方・入力場所・期限をまとめた案内ページ。参加後48時間以内に設定でコードを入力すると、使った方にも招待した側にも10億Museトークンが付与されます。入力手順と注意点も載せています。">
 <style>
 *{box-sizing:border-box}
@@ -54,18 +54,20 @@ h2.bar{display:inline-block;width:10px;height:22px;background:linear-gradient(18
 <div class="codebox">
 <div class="label">管理人の招待コード</div>
 <div class="code" id="admin-code">読み込み中…</div>
-<div><span class="remain">残り 8 回</span></div>
+<div><span class="remain" id="remain-count">残り 8 回</span></div>
 <button id="copy-btn" type="button">コードをコピー</button>
 <div class="note" id="copy-msg"></div>
 </div>
 
-<p class="note">※コードには使える回数の上限があります。上限に達したコードでは特典が付きません。残り回数は2026年11月29日時点の表示です。</p>
+<p class="note">※コードには使える回数の上限があります。上限に達したコードでは特典が付きません。残り回数は管理人が確認した最新の表示です。</p>
 
 <h2><span class="bar"></span>招待コードの入力方法</h2>
+<div class="step"><div class="num">0</div><div><strong>まず上のコードをコピーする</strong><p>参加する前に、上のコードボックスの「コードをコピー」ボタンで、コードをコピーしておいてください。48時間のカウントは参加した時点から始まるので、先にコピーしておくのが確実です。</p></div></div>
 <div class="step"><div class="num">1</div><div><strong>Museに参加する</strong><p><a href="https://muse.ai/join">Museの参加ページ</a>からアカウントを作成します。48時間のカウントは、この参加した時点から始まります。</p></div></div>
 <div class="step"><div class="num">2</div><div><strong>48時間以内に設定を開く</strong><p>アプリは「設定 &gt; Redeem token（トークンを引き換える）」、Web版（muse.ai）は「設定 &gt; 一般 &gt; 使用量 &gt; 招待コードを使う」を開きます。</p></div></div>
 <div class="step"><div class="num">3</div><div><strong>コードを入力して確定する</strong><p>上のコードをコピーして貼り付け、確定します。招待リンクを開いただけでは完了せず、設定で入力を確定するまで終える必要があります。</p></div></div>
 <p>⏰ 48時間を過ぎると入力欄そのものが表示されなくなり、あとから入力し直すことはできません。「あとでいいや」が一番もったいないパターンなので、参加したらその場で入力するのがおすすめです。入力できるのは1アカウントにつき1回だけです。</p>
+<p>📌 参加したら、このページに戻って入力手順を確認してください。ブックマークしておくと便利です。</p>
 
 <h2><span class="bar"></span>よくある質問</h2>
 <div class="faq">
@@ -75,6 +77,8 @@ h2.bar{display:inline-block;width:10px;height:22px;background:linear-gradient(18
 <p>そのコードがすでに使用上限に達している可能性があります。また、0（ゼロ）とO（オー）の打ち間違いや、コピー時の余分な空白でも無効になることがあるので、コピーボタンでそのまま貼り付けるのが確実です。</p>
 <h3>Q. コードを使ったのに特典が反映されません</h3>
 <p>招待リンクを開いただけでは引き換えは完了しません。アプリまたはウェブサイトの設定で、コード入力と確定まで完了しているか確認してください。引き換え結果の画面表示が、成立したかどうかの判断基準になります。</p>
+<h3>Q. 残り回数が上限に達したらどうなりますか</h3>
+<p>上限に達したコードでは特典が付与されません。このページの残り回数は、管理人が確認した最新の数字を表示しています。残りがあるうちに、参加と48時間以内の入力を済ませておくのがおすすめです。</p>
 </div>
 
 <h2><span class="bar"></span>Museとは</h2>
@@ -84,12 +88,16 @@ h2.bar{display:inline-block;width:10px;height:22px;background:linear-gradient(18
 </div>
 </main>
 <script>
+fetch('remaining.txt').then(function(r){return r.text()}).then(function(t){
+var n=parseInt(t.trim(),10);
+if(!isNaN(n)){document.getElementById('remain-count').textContent='残り '+n+' 回（上限に達し次第終了）';}
+}).catch(function(){});
 fetch('code.txt').then(function(r){return r.text()}).then(function(t){
 var code=t.trim();
 document.getElementById('admin-code').textContent=code;
 document.getElementById('copy-btn').addEventListener('click',function(){
 navigator.clipboard.writeText(code).then(function(){
-document.getElementById('copy-msg').textContent='コピーしました。参加後48時間以内に設定で入力してください。';
+document.getElementById('copy-msg').innerHTML='コピーしました。<a href="https://muse.ai/join">そのままMuseに参加する →</a><br>参加後48時間以内に設定で入力してください。';
 });
 });
 }).catch(function(){
